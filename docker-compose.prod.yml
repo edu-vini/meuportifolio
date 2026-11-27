@@ -1,0 +1,31 @@
+name: meu-portifolio
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: meu_portifolio_web
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      VIRTUAL_HOST: ${VIRTUAL_HOST:-portifolio.viasolutions.com.br}
+      LETSENCRYPT_HOST: ${LETSENCRYPT_HOST:-portifolio.viasolutions.com.br}
+      VIRTUAL_PORT: 3000
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - viasolutions
+      - internal
+
+networks:
+  viasolutions:
+    name: viasolutions
+    external: true
+  internal:
+    driver: bridge
