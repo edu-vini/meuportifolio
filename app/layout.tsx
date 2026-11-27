@@ -7,7 +7,7 @@ const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instr
 const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Vinicius Santos · Caixa 01",
+  title: "Vinicius Santos",
   description: "Portfólio de Vinicius Santos, desenvolvedor web e backend: ERPs, PDVs, integrações fiscais, TEF e impressão térmica.",
 };
 
