@@ -11,9 +11,9 @@ services:
       NODE_ENV: production
       PORT: 3000
       HOSTNAME: 0.0.0.0
-      VIRTUAL_HOST: ${VIRTUAL_HOST:-portifolio.viasolutions.com.br}
-      LETSENCRYPT_HOST: ${LETSENCRYPT_HOST:-portifolio.viasolutions.com.br}
-      VIRTUAL_PORT: 3000
+    labels:
+      caddy: "portifolio.viasolutions.com.br, portfolio.viasolutions.com.br"
+      caddy.reverse_proxy: "{{upstreams 3000}}"
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/"]
       interval: 10s
