@@ -1,3 +1,4 @@
+import Header from "@/components/Header";
 import Receipt from "@/components/Receipt";
 import ProjectGrid from "@/components/ProjectGrid";
 import StackKeypad from "@/components/StackKeypad";
@@ -16,18 +17,7 @@ const stackRows: [string, string][] = [
 export default function Home() {
   return (
     <>
-      <header className="bar">
-        <div className="wrap">
-          <a className="brand" href="#topo"><b>VS</b> vinicius.santos</a>
-          <nav aria-label="Seções">
-            <a href="#projetos">Projetos</a>
-            <a href="#stack">Stack</a>
-            <a href="#trajetoria">Trajetória</a>
-            <a href="#contato">Contato</a>
-          </nav>
-          <span className="status"><span className="dot" />Caixa aberto · aceitando projetos</span>
-        </div>
-      </header>
+      <Header />
 
       <main id="topo">
         <section className="hero">
