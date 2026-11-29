@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { contacts } from "@/data/portfolio";
+import { buildWhatsAppUrl, contacts } from "@/data/portfolio";
 
 const TYPES = [
   "Integração fiscal (NFC-e / NFS-e)",
@@ -13,7 +13,19 @@ const TYPES = [
 ];
 
 interface FormState { name: string; email: string; type: string; msg: string }
+interface ReceiptState { nsu: string; whatsappUrl: string }
 const EMPTY: FormState = { name: "", email: "", type: TYPES[0], msg: "" };
+
+function formatTicketMessage(form: FormState, nsu: string): string {
+  return [
+    `Olá, Vinicius! Abri um chamado pelo portfólio (NSU ${nsu}).`,
+    "",
+    `*Nome:* ${form.name.trim()}`,
+    `*E-mail:* ${form.email.trim()}`,
+    `*Tipo de projeto:* ${form.type}`,
+    `*Mensagem:* ${form.msg.trim()}`,
+  ].join("\n");
+}
 
 function useClock(): string {
   const [time, setTime] = useState("--:--");
@@ -29,7 +41,7 @@ function useClock(): string {
 export default function Contact() {
   const [form, setForm] = useState<FormState>(EMPTY);
   const [error, setError] = useState("");
-  const [receipt, setReceipt] = useState<{ nsu: string } | null>(null);
+  const [receipt, setReceipt] = useState<ReceiptState | null>(null);
   const lastField = useRef<keyof FormState>("msg");
   const clock = useClock();
 
@@ -41,7 +53,10 @@ export default function Contact() {
     if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) return setError("Confira o e-mail: ele precisa ter @ e domínio.");
     if (form.msg.trim().length < 10) return setError("Descreva o projeto em pelo menos uma frase.");
     setError("");
-    setReceipt({ nsu: String(Math.floor(100000 + Math.random() * 899999)) });
+    const nsu = String(Math.floor(100000 + Math.random() * 899999));
+    const whatsappUrl = buildWhatsAppUrl(formatTicketMessage(form, nsu));
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    setReceipt({ nsu, whatsappUrl });
   };
 
   const reset = () => { setForm(EMPTY); setError(""); setReceipt(null); };
@@ -79,14 +94,16 @@ export default function Contact() {
           {receipt ? (
             <div className="slip">
               <div className="screen-top"><span>TEF · Comprovante</span><span>NSU {receipt.nsu}</span></div>
-              <div className="ok">✓ CHAMADO REGISTRADO</div>
+              <div className="ok">✓ CHAMADO PRONTO NO WHATSAPP</div>
               <br />
-              CLIENTE ..... {form.name}<br />
-              E-MAIL ...... {form.email}<br />
+              CLIENTE ..... {form.name.trim()}<br />
+              E-MAIL ...... {form.email.trim()}<br />
               TIPO ........ {form.type}
-              <div className="note">Esta é uma demonstração: nenhuma mensagem foi enviada. Use os contatos ao lado.</div>
-              <br />
-              <button type="button" className="copy" onClick={reset}>Novo chamado</button>
+              <div className="note">O WhatsApp foi aberto com os dados do chamado. Caso o navegador tenha bloqueado a aba, clique abaixo.</div>
+              <div className="slip-actions">
+                <a className="copy done" href={receipt.whatsappUrl} target="_blank" rel="noopener noreferrer">Abrir no WhatsApp ↗</a>
+                <button type="button" className="copy" onClick={reset}>Novo chamado</button>
+              </div>
             </div>
           ) : (
             <form id="tef-form" onSubmit={submit} noValidate>

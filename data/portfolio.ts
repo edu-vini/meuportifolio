@@ -132,7 +132,13 @@ export interface ContactChannel {
   external?: boolean;
 }
 
-// Contatos fictícios
+export const WHATSAPP_NUMBER = "5583981345092";
+export const WHATSAPP_DEFAULT_TEXT = "Olá, Vinicius! Vi seu portfólio e gostaria de conversar sobre um projeto.";
+
+export function buildWhatsAppUrl(text: string): string {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
 export const contacts: ContactChannel[] = [
   {
     label: "E-mail",
@@ -143,7 +149,7 @@ export const contacts: ContactChannel[] = [
   {
     label: "WhatsApp",
     value: "+55 83 98134-5092",
-    href: "https://wa.me/5583981345092",
+    href: buildWhatsAppUrl(WHATSAPP_DEFAULT_TEXT),
     actionLabel: "Conversar ↗",
     external: true,
   },

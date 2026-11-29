@@ -287,6 +287,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .slip { font-family: var(--f-mono); font-size: .82rem; line-height: 1.6; }
 .slip .ok { color: var(--ok); font-weight: 600; font-size: 1rem; letter-spacing: .08em; }
 .slip .note { color: var(--muted); font-size: .74rem; margin-top: .8rem; }
+.slip-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
 .err { color: var(--stamp); font-family: var(--f-mono); font-size: var(--s-xs); min-height: 1.2em; }
 
 footer { padding-block: 2.5rem 3rem; border-top: 1.5px dashed var(--line); }

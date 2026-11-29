@@ -127,7 +127,7 @@ export default function Home() {
         <div className="wrap">
           <span>© 2026 Vinicius Santos · Feito com Next.js e TypeScript em João Pessoa, PB</span>
           <span>
-            <a href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noopener noreferrer">github.com/{GITHUB_USER}</a> · contatos e números ilustrativos
+            <a href={`https://github.com/${GITHUB_USER}`} target="_blank" rel="noopener noreferrer">github.com/{GITHUB_USER}</a>
           </span>
         </div>
       </footer>
