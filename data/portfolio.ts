@@ -124,9 +124,34 @@ export const timeline = [
   { period: "2018 → 2021", role: "Técnico em Eletrotécnica", org: "IFPB", text: "De onde vem a intimidade com impressoras térmicas, leitores e qualquer coisa ligada numa porta serial.", status: "Concluído", open: false },
 ];
 
+export interface ContactChannel {
+  label: string;
+  value: string;
+  href: string;
+  actionLabel: string;
+  external?: boolean;
+}
+
 // Contatos fictícios
-export const contacts = [
-  { label: "E-mail", value: "vinyeduardo95@gmail.com" },
-  { label: "WhatsApp", value: "+55 83 98134-5092" },
-  { label: "LinkedIn", value: "https://www.linkedin.com/in/eduvini/" },
+export const contacts: ContactChannel[] = [
+  {
+    label: "E-mail",
+    value: "vinyeduardo95@gmail.com",
+    href: "mailto:vinyeduardo95@gmail.com",
+    actionLabel: "Enviar e-mail ↗",
+  },
+  {
+    label: "WhatsApp",
+    value: "+55 83 98134-5092",
+    href: "https://wa.me/5583981345092",
+    actionLabel: "Conversar ↗",
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    value: "https://www.linkedin.com/in/eduvini/",
+    href: "https://www.linkedin.com/in/eduvini/",
+    actionLabel: "Abrir perfil ↗",
+    external: true,
+  },
 ];

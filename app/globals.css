@@ -264,7 +264,8 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .channel .who { min-width: 0; }
 .channel .who .eyebrow { display: block; }
 .channel .who span:last-child { font-family: var(--f-mono); font-size: .95rem; overflow-wrap: anywhere; user-select: all; }
-.copy { flex: none; font-family: var(--f-mono); font-size: var(--s-xs); padding: .4rem .7rem; border-radius: 4px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.copy { flex: none; display: inline-flex; align-items: center; font-family: var(--f-mono); font-size: var(--s-xs); padding: .4rem .7rem; border-radius: 4px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); text-decoration: none; cursor: pointer; transition: background .15s, color .15s; }
+.copy:hover { background: var(--ink); color: var(--paper); }
 .copy.done { background: var(--ok); border-color: var(--ok); color: var(--paper); }
 .tef { background: var(--ink); color: var(--paper); border-radius: 20px; padding: 1.2rem; box-shadow: var(--shadow); min-width: 0; }
 .tef .screen { background: var(--paper); color: var(--ink); border-radius: 10px; padding: 1.3rem; }

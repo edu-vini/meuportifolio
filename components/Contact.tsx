@@ -15,22 +15,6 @@ const TYPES = [
 interface FormState { name: string; email: string; type: string; msg: string }
 const EMPTY: FormState = { name: "", email: "", type: TYPES[0], msg: "" };
 
-function CopyButton({ value }: { value: string }) {
-  const [label, setLabel] = useState("Copiar");
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setLabel("Copiado");
-    } catch {
-      setLabel("Selecione o texto");
-    }
-    setTimeout(() => setLabel("Copiar"), 1600);
-  };
-  return (
-    <button type="button" className={`copy${label === "Copiado" ? " done" : ""}`} onClick={copy}>{label}</button>
-  );
-}
-
 function useClock(): string {
   const [time, setTime] = useState("--:--");
   useEffect(() => {
@@ -78,7 +62,13 @@ export default function Contact() {
           {contacts.map((c) => (
             <div className="channel" key={c.label}>
               <div className="who"><span className="eyebrow">{c.label}</span><span>{c.value}</span></div>
-              <CopyButton value={c.value} />
+              <a
+                className="copy"
+                href={c.href}
+                {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              >
+                {c.actionLabel}
+              </a>
             </div>
           ))}
         </div>
